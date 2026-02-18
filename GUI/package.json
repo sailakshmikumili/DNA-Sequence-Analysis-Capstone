@@ -1,0 +1,46 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "jest": {
+    "testEnvironment": "jest-environment-node",
+    "collectCoverage": true,
+    "coverageDirectory": "coverage",
+    "detectOpenHandles": true,
+    "transform": {},
+    "preset": "ts-jest"
+  },
+  "scripts": {
+    "start": "node dist/index.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "dev": "npm run dev-lint && npm run dev-format && nodemon --exec ts-node src/index.ts",
+    "dev-format": "npx @biomejs/biome format ./ --write",
+    "dev-lint": "npx @biomejs/biome check --apply ./ && npx @biomejs/biome lint ./",
+    "build-GUI": "tsc",
+    "build-CLI-rust": "cargo build --manifest-path ../CLI/02_Rust/Cargo.toml",
+    "build-CLI-c": "rm -rf ../CLI/01_C/build && cmake -S ../CLI/01_C -B ../CLI/01_C/build && cmake --build ../CLI/01_C/build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/express": "^5.0.1",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.15.17",
+    "@types/supertest": "^6.0.3",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.1.1",
+    "supertest-session": "^5.0.1",
+    "ts-jest": "^29.3.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
